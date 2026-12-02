@@ -1,0 +1,491 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090b13">
+<title>MyTuber - How to Add a Channel</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#090b13;
+ color:#f5f6fa;
+ font-family:Arial,Helvetica,sans-serif;
+ line-height:1.7;
+}
+.container{width:min(1000px,92%);margin:auto}
+header{padding:28px 0}
+.logo{
+ display:flex;align-items:center;gap:12px;
+ font-size:25px;font-weight:800
+}
+.logo-icon{
+ width:44px;height:44px;border-radius:14px;
+ display:grid;place-items:center;
+ background:linear-gradient(135deg,#ff536d,#e00035);
+ font-size:22px
+}
+.hero{
+ padding:35px 0;
+ display:flex;justify-content:space-between;
+ align-items:center;gap:25px
+}
+.eyebrow{
+ color:#ff647e;font-size:12px;
+ font-weight:bold;letter-spacing:2px
+}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.2;margin:10px 0}
+.subtitle{color:#aeb6c8;max-width:650px}
+select{
+ background:#171d2b;color:white;
+ border:1px solid #354057;
+ border-radius:12px;padding:13px;
+ font-size:15px;min-width:180px
+}
+.notice{
+ background:#29141e;border:1px solid #743044;
+ border-radius:14px;padding:16px 20px;
+ color:#ffe0e6;margin:10px 0 25px
+}
+.intro{color:#b8c0d0;margin-bottom:25px}
+.section-title{font-size:25px;margin:32px 0 17px}
+.steps{display:grid;gap:16px}
+.step{
+ display:grid;grid-template-columns:45px 1fr;
+ gap:15px;padding:22px;
+ border-radius:17px;
+ background:linear-gradient(145deg,#151b2a,#101522);
+ border:1px solid #2b3449
+}
+.number{
+ width:42px;height:42px;border-radius:13px;
+ background:#351622;color:#ff7188;
+ display:grid;place-items:center;font-weight:bold
+}
+.step h3{margin:0 0 8px;font-size:20px}
+.step p{margin:0;color:#b4bdce}
+.tag{
+ display:inline-block;padding:3px 11px;
+ border-radius:20px;background:#351622;
+ color:#ff7188;font-size:11px;
+ font-weight:bold;letter-spacing:1px;margin-bottom:8px
+}
+.formats{
+ margin-top:12px;padding:13px;
+ background:#0a101b;border:1px dashed #48536d;
+ border-radius:10px;color:#e2e7f1;
+ overflow-wrap:anywhere
+}
+.screenshots{
+ display:grid;grid-template-columns:1fr 1fr;gap:18px
+}
+.screenshot{
+ background:#151b2a;border:1px solid #2b3449;
+ border-radius:16px;padding:12px;margin:0
+}
+.screenshot img{
+ width:100%;height:auto;display:block;
+ border-radius:10px
+}
+.screenshot figcaption{
+ color:#aeb6c8;font-size:13px;padding:10px 4px
+}
+.tip{
+ padding:21px;background:#151b2a;
+ border:1px solid #2b3449;border-radius:16px;
+ margin-top:25px
+}
+.tip p{color:#b4bdce;margin-bottom:0}
+.faq{
+ display:grid;grid-template-columns:1fr 1fr;gap:14px
+}
+.question{
+ padding:18px;background:#151b2a;
+ border:1px solid #2b3449;border-radius:15px
+}
+.question h3{font-size:16px;margin:0 0 7px}
+.question p{color:#b4bdce;margin:0}
+footer{
+ border-top:1px solid #293247;
+ margin-top:45px;padding:25px 0;
+ color:#929bad;display:flex;
+ justify-content:space-between;gap:15px
+}
+footer a{color:#ff7188;text-decoration:none}
+body.rtl{direction:rtl;text-align:right}
+body.rtl .step{grid-template-columns:1fr 45px}
+body.rtl .number{grid-column:2;grid-row:1}
+body.rtl .step-content{grid-column:1;grid-row:1}
+body.rtl .hero{flex-direction:row-reverse}
+@media(max-width:700px){
+ .hero{display:block}
+ select{width:100%;margin-top:20px}
+ .screenshots,.faq{grid-template-columns:1fr}
+ .step{padding:16px;grid-template-columns:36px 1fr}
+ .number{width:36px;height:36px}
+ body.rtl .step{grid-template-columns:1fr 36px}
+ footer{display:block}
+}
+</style>
+</head>
+
+<body>
+<header class="container">
+ <div class="logo">
+  <span class="logo-icon">▶</span>
+  <span>MyTuber</span>
+ </div>
+
+ <div class="hero">
+  <div>
+   <div class="eyebrow">MYTUBER HELP CENTER</div>
+   <h1 id="title"></h1>
+   <p class="subtitle" id="subtitle"></p>
+  </div>
+  <select id="language" aria-label="Select language">
+   <option value="en">🇬🇧 English</option>
+   <option value="vi">🇻🇳 Tiếng Việt</option>
+   <option value="zh">🇨🇳 中文</option>
+   <option value="hi">🇮🇳 हिन्दी</option>
+   <option value="es">🇪🇸 Español</option>
+   <option value="fr">🇫🇷 Français</option>
+   <option value="ar">🇸🇦 العربية</option>
+  </select>
+ </div>
+</header>
+
+<main class="container">
+ <div class="notice" id="notice"></div>
+ <p class="intro" id="intro"></p>
+
+ <h2 class="section-title" id="guideTitle"></h2>
+ <div class="steps" id="steps"></div>
+
+ <h2 class="section-title" id="screensTitle"></h2>
+ <div class="screenshots">
+  <figure class="screenshot">
+   <img src="mytuber-step-1.jpg" alt="MyTuber Admin Console - Add channels">
+   <figcaption id="caption1"></figcaption>
+  </figure>
+  <figure class="screenshot">
+   <img src="mytuber-step-2.jpg" alt="MyTuber Channel Preview">
+   <figcaption id="caption2"></figcaption>
+  </figure>
+ </div>
+
+ <section class="tip">
+  <h2 id="tipsTitle"></h2>
+  <p id="tips"></p>
+ </section>
+
+ <h2 class="section-title" id="faqTitle"></h2>
+ <div class="faq" id="faq"></div>
+</main>
+
+<footer class="container">
+ <span id="footerText"></span>
+ <a href="#" id="topLink">↑ Back to top</a>
+</footer>
+
+<script>
+const translations = {
+en:{
+title:"How to Add a Channel to MyTuber",
+subtitle:"Build your own channel list. Preview every channel before adding it.",
+notice:"Important: You choose the exact channel. MyTuber does not automatically select a channel based only on its name.",
+intro:"MyTuber lets you create a personal whitelist of YouTube channels. You can add channels by searching for a channel name or pasting its URL. This channel-adding workflow does not require a YouTube Data API key.",
+guide:"Step-by-Step Guide",
+screens:"Screenshots",
+steps:[
+["Open Admin Console","Open MyTuber, go to Admin Console and enter your administrator PIN. Select Add channels. PIN VERIFIED means the console is unlocked."],
+["Find a Channel with YouTube Search","Enter the channel name in the Channel name field and tap Open YouTube search. Your browser opens a normal YouTube search page. Find the exact channel, open its channel page and copy the URL from the address bar."],
+["Paste the Channel URL","Return to MyTuber. Under Paste a channel URL and preview it, paste the URL or channel ID into Channel URL or channel ID. Choose a category, then tap Preview channel."],
+["Review the Channel Preview","MyTuber attempts to resolve the channel's canonical ID and retrieve public details when available. Check the avatar, channel name, handle, channel ID and category. Make sure this is the channel you want."],
+["Add the Channel to Your Whitelist","If the preview is correct, tap Add to whitelist. To cancel, tap Cancel preview. The channel is saved only after you confirm. You can manage it later in Channels."]
+],
+formats:"Accepted formats",
+formatText:"@handle · /channel/UC… · /c/… · /user/… · raw UC… channel ID",
+tipsTitle:"Helpful Tips",
+tips:"Channel names can be duplicated, so verify the channel before adding it. If a URL cannot be resolved, check it and try again. Previewing another channel does not modify existing whitelist entries or cached videos. Tap Lock when you finish to protect Admin Console.",
+faqTitle:"Frequently Asked Questions",
+faq:[
+["Do I need a YouTube API key?","No. This channel-adding workflow does not require a YouTube Data API key. Public channel information is retrieved only when accessible."],
+["Can I add a channel by name only?","You can search by name, but you must manually select the correct result, open its channel page and copy its URL."],
+["When is a channel saved?","Only after you review the preview and tap Add to whitelist."]
+],
+cap1:"Admin Console — Add channels",
+cap2:"Preview the channel and confirm before adding it.",
+footer:"MyTuber · Choose Your Channels. Enjoy Your Videos.",
+top:"Back to top"
+},
+
+vi:{
+title:"Hướng dẫn thêm kênh vào MyTuber",
+subtitle:"Tạo danh sách kênh của riêng bạn. Kiểm tra trước khi thêm.",
+notice:"Lưu ý: Bạn tự chọn chính xác kênh cần thêm. MyTuber không tự động chọn kênh chỉ dựa trên tên.",
+intro:"MyTuber cho phép bạn tạo danh sách kênh YouTube được chọn. Bạn có thể thêm kênh bằng cách tìm tên kênh hoặc dán URL. Quy trình này không yêu cầu YouTube Data API Key.",
+guide:"Hướng dẫn từng bước",
+screens:"Hình ảnh minh họa",
+steps:[
+["Mở Admin Console","Mở MyTuber, vào Admin Console và nhập mã PIN quản trị. Chọn Add channels. Trạng thái PIN VERIFIED cho biết bảng quản trị đã được mở khóa."],
+["Tìm kênh bằng YouTube Search","Nhập tên kênh vào ô Channel name rồi nhấn Open YouTube search. Trình duyệt sẽ mở trang tìm kiếm YouTube. Tìm đúng kênh, mở trang kênh và sao chép URL trên thanh địa chỉ."],
+["Dán URL kênh","Quay lại MyTuber. Tại mục Paste a channel URL and preview it, dán URL hoặc ID kênh vào ô Channel URL or channel ID. Chọn danh mục rồi nhấn Preview channel."],
+["Kiểm tra thông tin xem trước","MyTuber sẽ thử xác định ID kênh chuẩn và lấy thông tin công khai khi có thể. Kiểm tra ảnh đại diện, tên kênh, handle, ID kênh và danh mục."],
+["Thêm kênh vào danh sách","Nếu thông tin chính xác, nhấn Add to whitelist. Nếu không muốn thêm, nhấn Cancel preview. Kênh chỉ được lưu sau khi bạn xác nhận. Bạn có thể quản lý kênh trong mục Channels."]
+],
+formats:"Các định dạng được chấp nhận",
+formatText:"@handle · /channel/UC… · /c/… · /user/… · ID kênh UC…",
+tipsTitle:"Lưu ý hữu ích",
+tips:"Tên các kênh có thể trùng nhau, vì vậy hãy kiểm tra kỹ trước khi thêm. Nếu URL không được nhận diện, hãy kiểm tra lại và thử lại. Xem trước kênh khác không làm thay đổi danh sách kênh hoặc video đã lưu trong bộ nhớ đệm. Nhấn Lock khi hoàn tất để khóa Admin Console.",
+faqTitle:"Câu hỏi thường gặp",
+faq:[
+["Tôi có cần YouTube API Key không?","Không. Quy trình thêm kênh này không yêu cầu YouTube Data API Key. Thông tin kênh công khai chỉ được lấy khi có thể truy cập."],
+["Tôi có thể chỉ nhập tên kênh không?","Bạn có thể tìm kiếm bằng tên, nhưng cần tự chọn đúng kết quả, mở trang kênh và sao chép URL."],
+["Khi nào kênh được lưu?","Chỉ sau khi bạn kiểm tra phần xem trước và nhấn Add to whitelist."]
+],
+cap1:"Admin Console — Thêm kênh",
+cap2:"Xem trước thông tin và xác nhận trước khi thêm kênh.",
+footer:"MyTuber · Chọn kênh bạn thích. Thưởng thức video theo cách của bạn.",
+top:"Lên đầu trang"
+},
+
+zh:{
+title:"如何在 MyTuber 中添加频道",
+subtitle:"创建自己的频道列表。添加前先预览并确认。",
+notice:"重要提示：由你亲自选择准确的频道。MyTuber 不会仅凭名称自动选择频道。",
+intro:"MyTuber 允许你创建个人 YouTube 频道白名单。你可以搜索频道名称或粘贴频道链接来添加频道。此流程不需要 YouTube Data API 密钥。",
+guide:"分步指南",
+screens:"操作截图",
+steps:[
+["打开 Admin Console","打开 MyTuber，进入 Admin Console 并输入管理员 PIN。选择 Add channels。PIN VERIFIED 表示管理界面已解锁。"],
+["使用 YouTube Search 查找频道","在 Channel name 输入框中输入名称，然后点击 Open YouTube search。浏览器会打开普通的 YouTube 搜索页面。找到准确的频道，打开主页并复制地址栏中的链接。"],
+["粘贴频道链接","返回 MyTuber，在 Paste a channel URL and preview it 区域，将链接或频道 ID 粘贴到 Channel URL or channel ID。选择类别，然后点击 Preview channel。"],
+["检查预览信息","MyTuber 会尝试解析频道标准 ID，并在可用时获取公开信息。请检查头像、频道名称、handle、频道 ID 和类别。"],
+["将频道添加到白名单","确认信息无误后，点击 Add to whitelist。若不想添加，请点击 Cancel preview。只有确认后频道才会保存。"]
+],
+formats:"支持的格式",
+formatText:"@handle · /channel/UC… · /c/… · /user/… · 原始 UC… 频道 ID",
+tipsTitle:"温馨提示",
+tips:"频道名称可能重复，添加前请仔细核对。如果链接无法识别，请检查后重试。预览其他频道不会修改现有白名单或缓存视频。完成后点击 Lock 保护 Admin Console。",
+faqTitle:"常见问题",
+faq:[
+["我需要 YouTube API 密钥吗？","不需要。此频道添加流程不需要 YouTube Data API 密钥。只有在能够访问时，才会获取公开频道信息。"],
+["只输入频道名称就能添加吗？","你可以按名称搜索，但必须手动选择正确结果，打开频道主页并复制链接。"],
+["频道何时保存？","只有检查预览并点击 Add to whitelist 后才会保存。"]
+],
+cap1:"Admin Console — 添加频道",
+cap2:"预览频道信息并确认添加。",
+footer:"MyTuber · 选择你的频道，享受你的视频。",
+top:"返回顶部"
+},
+
+hi:{
+title:"MyTuber में चैनल कैसे जोड़ें",
+subtitle:"अपनी चैनल सूची बनाएं। जोड़ने से पहले हर चैनल का पूर्वावलोकन करें।",
+notice:"महत्वपूर्ण: सही चैनल का चयन आप स्वयं करते हैं। केवल नाम के आधार पर MyTuber अपने-आप चैनल नहीं चुनता।",
+intro:"MyTuber आपको चुने हुए YouTube चैनलों की whitelist बनाने देता है। आप चैनल का नाम खोजकर या URL पेस्ट करके चैनल जोड़ सकते हैं। इस प्रक्रिया के लिए YouTube Data API key की आवश्यकता नहीं है।",
+guide:"चरण-दर-चरण मार्गदर्शिका",
+screens:"स्क्रीनशॉट",
+steps:[
+["Admin Console खोलें","MyTuber खोलें, Admin Console पर जाएं और एडमिन PIN दर्ज करें। Add channels चुनें। PIN VERIFIED का अर्थ है कि कंसोल अनलॉक है।"],
+["YouTube Search से चैनल खोजें","Channel name फ़ील्ड में नाम लिखें और Open YouTube search दबाएं। ब्राउज़र में YouTube खोज पेज खुलेगा। सही चैनल खोजें, उसका पेज खोलें और URL कॉपी करें।"],
+["चैनल URL पेस्ट करें","MyTuber पर वापस आएं। Channel URL or channel ID फ़ील्ड में URL या चैनल ID पेस्ट करें। श्रेणी चुनें और Preview channel दबाएं।"],
+["पूर्वावलोकन जांचें","MyTuber चैनल की canonical ID पहचानने और उपलब्ध होने पर सार्वजनिक जानकारी प्राप्त करने का प्रयास करेगा। अवतार, चैनल नाम, handle, ID और श्रेणी जांचें।"],
+["चैनल को whitelist में जोड़ें","जानकारी सही होने पर Add to whitelist दबाएं। रद्द करने के लिए Cancel preview दबाएं। आपकी पुष्टि के बाद ही चैनल सेव होता है।"]
+],
+formats:"स्वीकार किए जाने वाले फ़ॉर्मैट",
+formatText:"@handle · /channel/UC… · /c/… · /user/… · raw UC… चैनल ID",
+tipsTitle:"ज़रूरी सुझाव",
+tips:"एक जैसे नाम वाले कई चैनल हो सकते हैं, इसलिए जोड़ने से पहले जांच लें। URL पहचान में न आए तो दोबारा जांचें। दूसरे चैनल का preview मौजूदा whitelist या cached videos नहीं बदलता। काम पूरा होने पर Lock दबाएं।",
+faqTitle:"अक्सर पूछे जाने वाले प्रश्न",
+faq:[
+["क्या मुझे YouTube API key चाहिए?","नहीं। इस प्रक्रिया में YouTube Data API key की आवश्यकता नहीं है। सार्वजनिक जानकारी तभी मिलेगी जब उपलब्ध हो।"],
+["क्या केवल नाम से चैनल जोड़ सकता हूं?","आप नाम से खोज सकते हैं, लेकिन सही परिणाम स्वयं चुनकर उसका URL कॉपी करना होगा।"],
+["चैनल कब सेव होता है?","Preview जांचने और Add to whitelist दबाने के बाद ही।"]
+],
+cap1:"Admin Console — चैनल जोड़ें",
+cap2:"चैनल का preview देखें और पुष्टि करें।",
+footer:"MyTuber · अपने चैनल चुनें। अपने वीडियो का आनंद लें।",
+top:"ऊपर जाएं"
+},
+
+es:{
+title:"Cómo añadir un canal a MyTuber",
+subtitle:"Crea tu propia lista de canales. Revisa cada canal antes de añadirlo.",
+notice:"Importante: Tú eliges el canal exacto. MyTuber no selecciona automáticamente un canal basándose solo en su nombre.",
+intro:"MyTuber te permite crear una lista permitida de canales de YouTube. Puedes añadir canales buscando su nombre o pegando su URL. Este proceso no requiere una clave de YouTube Data API.",
+guide:"Guía paso a paso",
+screens:"Capturas de pantalla",
+steps:[
+["Abre Admin Console","Abre MyTuber, entra en Admin Console e introduce tu PIN de administrador. Selecciona Add channels. PIN VERIFIED indica que la consola está desbloqueada."],
+["Busca un canal con YouTube Search","Escribe el nombre en Channel name y pulsa Open YouTube search. Se abrirá una página normal de búsqueda de YouTube. Encuentra el canal correcto, abre su página y copia la URL."],
+["Pega la URL del canal","Vuelve a MyTuber. Pega la URL o el ID en Channel URL or channel ID. Elige una categoría y pulsa Preview channel."],
+["Revisa la vista previa","MyTuber intentará resolver el ID canónico y obtener datos públicos cuando estén disponibles. Revisa el avatar, nombre, handle, ID y categoría."],
+["Añade el canal a la lista permitida","Si los datos son correctos, pulsa Add to whitelist. Para cancelar, pulsa Cancel preview. El canal solo se guarda después de tu confirmación."]
+],
+formats:"Formatos aceptados",
+formatText:"@handle · /channel/UC… · /c/… · /user/… · ID de canal UC…",
+tipsTitle:"Consejos importantes",
+tips:"Puede haber canales con nombres duplicados, así que verifica antes de añadir. Si no se reconoce una URL, revísala e inténtalo de nuevo. Previsualizar otro canal no modifica la lista ni los vídeos en caché. Pulsa Lock al terminar.",
+faqTitle:"Preguntas frecuentes",
+faq:[
+["¿Necesito una clave de YouTube API?","No. Este proceso no requiere una clave de YouTube Data API. La información pública se obtiene solo cuando está disponible."],
+["¿Puedo añadir un canal solo con su nombre?","Puedes buscarlo por nombre, pero debes elegir el resultado correcto y copiar su URL."],
+["¿Cuándo se guarda un canal?","Solo después de revisar la vista previa y pulsar Add to whitelist."]
+],
+cap1:"Admin Console — Añadir canales",
+cap2:"Previsualiza el canal y confirma antes de añadirlo.",
+footer:"MyTuber · Elige tus canales. Disfruta de tus vídeos.",
+top:"Volver arriba"
+},
+
+fr:{
+title:"Comment ajouter une chaîne à MyTuber",
+subtitle:"Créez votre liste de chaînes. Vérifiez chaque chaîne avant de l’ajouter.",
+notice:"Important : Vous choisissez vous-même la chaîne exacte. MyTuber ne sélectionne pas automatiquement une chaîne à partir de son seul nom.",
+intro:"MyTuber vous permet de créer une liste personnalisée de chaînes YouTube autorisées. Ajoutez une chaîne en recherchant son nom ou en collant son URL. Cette procédure ne nécessite pas de clé YouTube Data API.",
+guide:"Guide étape par étape",
+screens:"Captures d’écran",
+steps:[
+["Ouvrir Admin Console","Ouvrez MyTuber, accédez à Admin Console et saisissez votre code PIN administrateur. Sélectionnez Add channels. PIN VERIFIED indique que la console est déverrouillée."],
+["Rechercher une chaîne avec YouTube Search","Saisissez le nom dans Channel name, puis appuyez sur Open YouTube search. Le navigateur ouvre une page de recherche YouTube. Trouvez la bonne chaîne, ouvrez sa page et copiez l’URL."],
+["Coller l’URL de la chaîne","Revenez dans MyTuber. Collez l’URL ou l’identifiant dans Channel URL or channel ID. Choisissez une catégorie, puis appuyez sur Preview channel."],
+["Vérifier l’aperçu","MyTuber tente de retrouver l’identifiant canonique et les informations publiques disponibles. Vérifiez l’avatar, le nom, le handle, l’identifiant et la catégorie."],
+["Ajouter la chaîne à la liste autorisée","Si les informations sont correctes, appuyez sur Add to whitelist. Pour annuler, appuyez sur Cancel preview. La chaîne n’est enregistrée qu’après confirmation."]
+],
+formats:"Formats acceptés",
+formatText:"@handle · /channel/UC… · /c/… · /user/… · identifiant UC…",
+tipsTitle:"Conseils utiles",
+tips:"Plusieurs chaînes peuvent avoir le même nom : vérifiez soigneusement avant l’ajout. Si une URL ne peut pas être reconnue, vérifiez-la et réessayez. L’aperçu d’une autre chaîne ne modifie pas la liste existante ni les vidéos en cache. Appuyez sur Lock lorsque vous avez terminé.",
+faqTitle:"Questions fréquentes",
+faq:[
+["Ai-je besoin d’une clé YouTube API ?","Non. Cette procédure ne nécessite pas de clé YouTube Data API. Les informations publiques sont récupérées uniquement lorsqu’elles sont accessibles."],
+["Puis-je ajouter une chaîne avec son nom uniquement ?","Vous pouvez rechercher par nom, mais vous devez choisir le bon résultat et copier son URL."],
+["Quand la chaîne est-elle enregistrée ?","Uniquement après avoir vérifié l’aperçu et appuyé sur Add to whitelist."]
+],
+cap1:"Admin Console — Ajouter des chaînes",
+cap2:"Prévisualisez la chaîne et confirmez son ajout.",
+footer:"MyTuber · Choisissez vos chaînes. Profitez de vos vidéos.",
+top:"Retour en haut"
+},
+
+ar:{
+title:"كيفية إضافة قناة إلى MyTuber",
+subtitle:"أنشئ قائمة القنوات الخاصة بك. عاين كل قناة قبل إضافتها.",
+notice:"مهم: أنت تختار القناة الصحيحة بنفسك. لا يختار MyTuber قناة تلقائيًا اعتمادًا على الاسم وحده.",
+intro:"يتيح لك MyTuber إنشاء قائمة مخصصة بقنوات YouTube المسموح بها. يمكنك إضافة قناة بالبحث عن اسمها أو بلصق رابطها. لا تتطلب هذه الطريقة مفتاح YouTube Data API.",
+guide:"دليل خطوة بخطوة",
+screens:"لقطات الشاشة",
+steps:[
+["افتح Admin Console","افتح MyTuber وانتقل إلى Admin Console وأدخل رقم PIN للمسؤول. ثم اختر Add channels. تعني حالة PIN VERIFIED أن وحدة الإدارة مفتوحة."],
+["ابحث عن قناة باستخدام YouTube Search","اكتب اسم القناة في Channel name واضغط Open YouTube search. سيفتح المتصفح صفحة بحث YouTube عادية. اعثر على القناة الصحيحة وافتح صفحتها وانسخ الرابط."],
+["الصق رابط القناة","ارجع إلى MyTuber. الصق الرابط أو معرّف القناة في Channel URL or channel ID. اختر فئة ثم اضغط Preview channel."],
+["راجع المعاينة","سيحاول MyTuber تحديد المعرّف الأساسي وجلب المعلومات العامة عند توفرها. راجع الصورة واسم القناة وhandle والمعرّف والفئة."],
+["أضف القناة إلى القائمة المسموح بها","إذا كانت المعلومات صحيحة، اضغط Add to whitelist. للإلغاء اضغط Cancel preview. لا تُحفظ القناة إلا بعد تأكيدك."]
+],
+formats:"التنسيقات المقبولة",
+formatText:"@handle · /channel/UC… · /c/… · /user/… · معرّف قناة UC…",
+tipsTitle:"نصائح مهمة",
+tips:"قد تتكرر أسماء القنوات، لذا تحقق قبل الإضافة. إذا تعذر التعرف على الرابط، فتحقق منه وحاول مرة أخرى. معاينة قناة أخرى لا تعدّل القائمة الحالية أو الفيديوهات المخزنة مؤقتًا. اضغط Lock عند الانتهاء.",
+faqTitle:"الأسئلة الشائعة",
+faq:[
+["هل أحتاج إلى مفتاح YouTube API؟","لا. لا تتطلب هذه الطريقة مفتاح YouTube Data API. يتم جلب المعلومات العامة فقط عندما تكون متاحة."],
+["هل يمكنني الإضافة بالاسم فقط؟","يمكنك البحث بالاسم، لكن يجب اختيار النتيجة الصحيحة يدويًا ونسخ رابط القناة."],
+["متى يتم حفظ القناة؟","بعد مراجعة المعاينة والضغط على Add to whitelist فقط."]
+],
+cap1:"Admin Console — إضافة القنوات",
+cap2:"عاين القناة وأكد الإضافة.",
+footer:"MyTuber · اختر قنواتك واستمتع بمقاطع الفيديو.",
+top:"العودة إلى الأعلى"
+}
+};
+
+const $ = id => document.getElementById(id);
+
+function render(lang){
+ const t=translations[lang];
+ document.documentElement.lang=lang;
+ document.body.classList.toggle("rtl",lang==="ar");
+
+ $("title").textContent=t.title;
+ $("subtitle").textContent=t.subtitle;
+ $("notice").textContent=t.notice;
+ $("intro").textContent=t.intro;
+ $("guideTitle").textContent=t.guide;
+ $("screensTitle").textContent=t.screens;
+ $("tipsTitle").textContent=t.tipsTitle;
+ $("tips").textContent=t.tips;
+ $("faqTitle").textContent=t.faqTitle;
+ $("caption1").textContent=t.cap1;
+ $("caption2").textContent=t.cap2;
+ $("footerText").textContent=t.footer;
+ $("topLink").textContent="↑ "+t.top;
+
+ const steps=$("steps");
+ steps.replaceChildren();
+
+ t.steps.forEach((item,index)=>{
+  const card=document.createElement("article");
+  card.className="step";
+
+  const number=document.createElement("div");
+  number.className="number";
+  number.textContent=String(index+1).padStart(2,"0");
+
+  const content=document.createElement("div");
+  content.className="step-content";
+
+  const heading=document.createElement("h3");
+  heading.textContent=item[0];
+
+  const paragraph=document.createElement("p");
+  paragraph.textContent=item[1];
+
+  content.append(heading,paragraph);
+
+  if(index===1 || index===2){
+   const tag=document.createElement("span");
+   tag.className="tag";
+   tag.textContent=index===1?"METHOD A":"METHOD B";
+   content.prepend(tag);
+  }
+
+  if(index===2){
+   const formats=document.createElement("div");
+   formats.className="formats";
+   const strong=document.createElement("strong");
+   strong.textContent=t.formats+": ";
+   formats.append(strong,document.createTextNode(t.formatText));
+   content.append(formats);
+  }
+
+  card.append(number,content);
+  steps.append(card);
+ });
+
+ const faq=$("faq");
+ faq.replaceChildren();
+
+ t.faq.forEach(item=>{
+  const card=document.createElement("article");
+  card.className="question";
+
+  const question=document.createElement("h3");
+  question.textContent=item[0];
+
+  const answer=document.createElement("p");
+  answer.textContent=item[1];
+
+  card.append(question,answer);
+  faq.append(card);
+ });
+}
+
+$("language").addEventListener("change",e=>render(e.target.value));
+render("en");
+</script>
+</body>
+</html>
